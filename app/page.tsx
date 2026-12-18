@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import deploybenchOverview from "@/public/images/deploybench-overview.jpg"
 import handumiOverview from "@/public/images/handumi-overview.webp"
 
 export default function Home() {
@@ -202,6 +203,57 @@ export default function Home() {
                     { label: "Paper", href: "https://murobotics.ai/research/handumi" },
                     { label: "Hardware", href: "https://github.com/murobotics-ai/handumi-hw" },
                     { label: "Software", href: "https://github.com/murobotics-ai/handumi-sw" },
+                  ].map(({ label, href }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4 transition-colors hover:text-foreground/70"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+            <article className="mt-6 grid gap-6 border-t border-border pt-6 sm:grid-cols-[240px_minmax(0,1fr)] sm:gap-8">
+              <a
+                href="https://robotdeploybench.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit the DeployBench project site"
+                className="self-start overflow-hidden rounded-sm border border-border bg-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <Image
+                  src={deploybenchOverview}
+                  alt="Overhead view of simulated factory workcells with robot arms"
+                  sizes="(min-width: 640px) 240px, calc(100vw - 48px)"
+                  className="h-auto w-full"
+                />
+              </a>
+              <div className="min-w-0 space-y-3">
+                <h3 className="font-sans text-base font-semibold leading-snug text-foreground">
+                  <a
+                    href="https://robotdeploybench.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline underline-offset-4"
+                  >
+                    DeployBench (Factory)
+                  </a>
+                </h3>
+                <p className="font-serif text-sm italic leading-relaxed text-foreground">Paper coming soon</p>
+                <p className="font-serif text-sm leading-relaxed text-muted-foreground">
+                  A robotics benchmark that compares language models and robot policies across five industrial tasks in
+                  MuJoCo. Models control two robot arms in tasks such as screw sorting, box folding, and camshaft tending.
+                </p>
+                <ul aria-label="DeployBench resources" className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm">
+                  {[
+                    { label: "Results & replays", href: "https://robotdeploybench.org/" },
+                    { label: "Evaluation protocol", href: "https://robotdeploybench.org/protocol.html" },
+                    { label: "Code", href: "https://github.com/robotdeploybench/deploybench" },
                   ].map(({ label, href }) => (
                     <li key={label}>
                       <a
