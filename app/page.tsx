@@ -49,7 +49,7 @@ export default function Home() {
                 talented researchers and engineers develop their skills and advance their careers.
               </p>
 
-              <p className="font-serif text-base leading-relaxed text-foreground">
+              <p hidden className="font-serif text-base leading-relaxed text-foreground">
                 I also enjoy writing technical blogs—{" "}
                 <a
                   href="/blogs"
